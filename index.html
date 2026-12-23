@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu tienda coge el teléfono, también cuando está cerrada</title>
+<meta name="description" content="Un contestador para tiendas online que dice a tus clientes dónde está su pedido. Escucha una llamada con el nombre de tu tienda en la puerta.">
+<meta name="theme-color" content="#17395a">
+<link rel="canonical" href="https://contestador-tienda.marcarcher.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://contestador-tienda.marcarcher.dev/">
+<meta property="og:title" content="Tu tienda coge el teléfono, también cuando está cerrada">
+<meta property="og:description" content="Un contestador para tiendas online que dice a tus clientes dónde está su pedido.">
+<meta property="og:image" content="https://contestador-tienda.marcarcher.dev/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/letra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tienda.c8ed5653c5.css">
+<script type="module" src="/tienda.b9c1ca8f91.js"></script>
+</head>
+<body>
+<section id="escenario" data-fase="inicio" aria-label="Prueba del contestador">
+  <canvas id="calle" aria-hidden="true"></canvas>
+
+  <div class="panel" id="inicio">
+    <h1>Tu tienda coge el teléfono, también cuando está cerrada</h1>
+    <p class="entrada">Tus clientes llaman, preguntan por su pedido y les dice cuándo llega. <span id="invitacion">Escribe el nombre de tu tienda y escucha cómo contesta.</span></p>
+    <form id="escuchar">
+      <label for="nombre">¿Cómo se llama tu tienda?</label>
+      <div class="campo">
+        <input id="nombre" name="nombre" maxlength="28" autocomplete="organization" placeholder="Muebles Paco">
+        <button type="submit" id="boton-llamar">Escuchar una llamada</button>
+      </div>
+    </form>
+    <p class="menor">Dura medio minuto. Mejor con sonido.
+      <button type="button" class="enlace" data-ejemplo="problema">Escuchar una con un problema</button></p>
+    <p id="fallo" role="alert"></p>
+  </div>
+
+  <div class="panel" id="llamada" hidden>
+    <p id="estado" role="status"></p>
+    <ol id="charla"></ol>
+    <div id="guia" hidden>
+      <p id="guia-texto"></p>
+      <button type="button" class="enlace" id="cambiar" hidden>Probar con un pedido que tiene un problema</button>
+    </div>
+    <button type="button" id="colgar">Colgar</button>
+  </div>
+
+  <aside id="ficha" hidden aria-labelledby="ficha-titulo">
+    <h2 id="ficha-titulo">Suena en tu equipo, con todo delante</h2>
+    <dl id="ficha-datos"></dl>
+    <p>En tu tienda, aquí contesta una persona.</p>
+  </aside>
+
+  <div class="panel" id="final" hidden>
+    <h2 id="final-titulo" tabindex="-1"></h2>
+    <p id="final-texto" class="entrada"></p>
+    <p class="acciones"><a class="boton" href="#contacto">Lo quiero en mi tienda</a>
+      <button type="button" class="enlace" id="otra">Llamar otra vez</button>
+      <button type="button" class="enlace" id="la-otra" hidden></button></p>
+  </div>
+</section>
+
+<main>
+  <section class="cuenta" aria-labelledby="cuenta-titulo">
+    <div>
+      <h2 id="cuenta-titulo">¿Cuánto tiempo se te va en decir «ya ha salido»?</h2>
+      <div class="mando"><label for="llamadas">Llamadas a la semana preguntando por un pedido</label><output id="v-llamadas" for="llamadas"></output>
+        <input id="llamadas" type="range" min="5" max="200" step="5" value="30"></div>
+      <div class="mando"><label for="minutos">Minutos que te lleva cada una</label><output id="v-minutos" for="minutos"></output>
+        <input id="minutos" type="range" min="1" max="10" value="4"></div>
+    </div>
+    <p class="total" aria-live="polite"><strong id="horas"></strong> <span id="horas-texto"></span></p>
+  </section>
+
+  <section class="casos" aria-labelledby="casos-titulo">
+    <h2 id="casos-titulo">Contesta lo de siempre y te pasa lo importante</h2>
+    <dl>
+      <div><dt>«¿Dónde está mi pedido?»</dt><dd>Pide el número y el código postal, lo mira y le dice cómo va y qué día llega.</dd></div>
+      <div><dt>«Quiero cambiar la dirección»</dt><dd>Le pasa contigo. El contestador no toca los pedidos.</dd></div>
+      <div><dt>«Me ha llegado roto»</dt><dd>Le pasa contigo y te enseña el motivo de la llamada antes de que descuelgues.</dd></div>
+      <div><dt>«Prefiero hablar con alguien»</dt><dd>Le pasa contigo, sin menús ni insistir.</dd></div>
+    </dl>
+  </section>
+
+  <section class="dudas" aria-labelledby="dudas-titulo">
+    <h2 id="dudas-titulo">Lo que me preguntarías</h2>
+    <details name="dudas" open><summary>¿Funciona con mi tienda?</summary><p>La conexión se hace a medida para el programa que uses. Necesito que permita consultar los pedidos desde fuera; te digo si se puede antes de presupuestar nada. Aquí los pedidos son de prueba.</p></details>
+    <details name="dudas"><summary>¿Puede inventarse una respuesta?</summary><p>El estado del pedido no lo escribe la inteligencia artificial: sale de tu tienda tal cual. La IA solo sirve para entender qué quiere quien llama.</p></details>
+    <details name="dudas"><summary>¿Y si no entiende a mi cliente?</summary><p>A la segunda vez que no le entiende, le pasa con una persona. Si no hay nadie, deja anotada la consulta.</p></details>
+    <details name="dudas"><summary>¿Cualquiera puede preguntar por un pedido ajeno?</summary><p>No. Tienen que coincidir el número de pedido y el código postal. Si no coinciden, no dice cuál de los dos está mal.</p></details>
+    <details name="dudas"><summary>¿Mis clientes sabrán que es una máquina?</summary><p>Sí, lo dice al descolgar.</p></details>
+    <details name="dudas"><summary>¿Cuánto cuesta?</summary><p>Depende del programa de tu tienda y de las llamadas que recibas. Te doy un precio cerrado antes de empezar.</p></details>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <div>
+      <h2 id="contacto-titulo">Ponlo a contestar en tu tienda</h2>
+      <p>Soy Marc Archer, desarrollador. Dime qué tienda tienes y te respondo si se puede conectar y qué costaría.</p>
+    </div>
+    <form id="contactar">
+      <label for="web">La web de tu tienda</label>
+      <input id="web" name="web" required autocomplete="url" inputmode="url" placeholder="mueblespaco.es">
+      <button type="submit" class="boton">Preguntar por mi tienda</button>
+      <p class="menor">Se abre tu correo con el mensaje escrito. También puedes escribirme a <a href="mailto:hola@marcarcher.dev">hola@marcarcher.dev</a>.</p>
+    </form>
+  </section>
+</main>
+</body>
+</html>

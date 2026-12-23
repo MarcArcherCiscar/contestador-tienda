@@ -1,0 +1,93 @@
+{
+  "normal": [
+    {
+      "quien": "bot",
+      "texto": "Hola, has llamado a la tienda. Soy un asistente automático. ¿Qué necesitas?",
+      "audio": "n1.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "Hola, quería saber dónde está mi pedido.",
+      "audio": "n2.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Claro. Dime el número de pedido.",
+      "audio": "n3.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "204817",
+      "audio": "n4.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Ahora dime el código postal de entrega.",
+      "audio": "n5.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "46001",
+      "audio": "n6.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Gracias, Andrés. Tu pedido está en reparto. Te llega hoy. ¿Necesitas algo más?",
+      "consulta": "En reparto",
+      "audio": "n7.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "No, nada más. ¡Gracias!",
+      "audio": "n8.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Gracias por llamar. ¡Hasta luego!",
+      "audio": "n9.mp3"
+    }
+  ],
+  "problema": [
+    {
+      "quien": "bot",
+      "texto": "Hola, has llamado a la tienda. Soy un asistente automático. ¿Qué necesitas?",
+      "audio": "p1.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "Hola, mi pedido tenía que haber llegado ayer.",
+      "audio": "p2.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Claro. Dime el número de pedido.",
+      "audio": "p3.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "538164",
+      "audio": "p4.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Ahora dime el código postal de entrega.",
+      "audio": "p5.mp3"
+    },
+    {
+      "quien": "cliente",
+      "texto": "08001",
+      "audio": "p6.mp3"
+    },
+    {
+      "quien": "bot",
+      "texto": "Tu pedido tiene una incidencia con el envío. Te paso con una persona. No cuelgues, por favor.",
+      "traspaso": {
+        "nombre": "Jordi",
+        "numero": "538164",
+        "motivo": "Pedido con incidencia",
+        "notaInterna": "Dirección incompleta: falta el piso. El paquete está en el almacén del transportista."
+      },
+      "audio": "p7.mp3"
+    }
+  ]
+}
