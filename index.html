@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu tienda coge el teléfono, también cuando está cerrada</title>
@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preload" href="/letra.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tienda.c8ed5653c5.css">
-<script type="module" src="/tienda.b9c1ca8f91.js"></script>
+<link rel="stylesheet" href="/tienda.21a50f908c.css">
+<script type="module" src="/tienda.8fe5a08e56.js"></script>
 </head>
 <body>
 <section id="escenario" data-fase="inicio" aria-label="Prueba del contestador">
@@ -104,10 +104,21 @@
     </div>
     <form id="contactar">
       <label for="web">La web de tu tienda</label>
-      <input id="web" name="web" required autocomplete="url" inputmode="url" placeholder="mueblespaco.es">
-      <button type="submit" class="boton">Preguntar por mi tienda</button>
-      <p class="menor">Se abre tu correo con el mensaje escrito. También puedes escribirme a <a href="mailto:hola@marcarcher.dev">hola@marcarcher.dev</a>.</p>
+      <input id="web" name="web" required maxlength="200" autocomplete="url" inputmode="url" placeholder="mueblespaco.es">
+      <label for="correo">Tu correo</label>
+      <input id="correo" name="correo" type="email" required maxlength="254" autocomplete="email" placeholder="paco@mueblespaco.es">
+      <label for="mensaje">¿Algo que deba saber? (opcional)</label>
+      <textarea id="mensaje" name="mensaje" rows="3" maxlength="3000" placeholder="Qué programa usas, cuántas llamadas recibes…"></textarea>
+      <div class="trampa" aria-hidden="true"><label for="fax">Fax</label><input id="fax" name="fax" tabindex="-1" autocomplete="off"></div>
+      <div id="comprobacion"></div>
+      <button type="submit" class="boton" id="enviar">Preguntar por mi tienda</button>
+      <p id="respuesta" class="respuesta" role="alert"></p>
+      <p class="menor">Uso tus datos solo para responderte. <a href="/privacidad">Privacidad</a></p>
     </form>
+    <div id="recibido" class="recibido" tabindex="-1" hidden>
+      <h3>Mensaje enviado</h3>
+      <p>Te respondo a <strong id="recibido-correo"></strong>.</p>
+    </div>
   </section>
 </main>
 </body>

@@ -94,7 +94,7 @@ main > section { padding: clamp(4rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 5.5rem); 
 .contacto { background: var(--puerta); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(3rem, 8vw, 9rem); align-items: center; }
 .contacto div p { font-size: 1.25rem; margin-top: 1.5rem; max-width: 40ch; }
 .contacto :focus-visible { outline-color: var(--toldo); }
-#contactar input { width: 100%; border: 0; border-radius: .875rem; background: #fff; color: var(--tinta); padding: 1rem 1.25rem; font-size: 1.25rem; margin: .5rem 0 1rem; }
+#contactar input, #contactar textarea { font-family: inherit; display: block; resize: vertical; width: 100%; border: 0; border-radius: .875rem; background: #fff; color: var(--tinta); padding: 1rem 1.25rem; font-size: 1.25rem; margin: .5rem 0 1rem; }
 .contacto a { color: inherit; }
 
 @media (max-width: 56rem) {
@@ -124,3 +124,16 @@ main > section { padding: clamp(4rem, 9vw, 8.5rem) clamp(1.25rem, 5vw, 5.5rem); 
 }
 
 #escuchar, #llamar { margin-top: 1.4rem; }
+#contactar .trampa { position: absolute; left: -9999px; }
+#comprobacion:not(:empty) { margin-bottom: 1rem; }
+.respuesta { font-weight: 700; margin-top: 1rem; }
+.respuesta:empty { display: none; }
+#enviar:disabled { opacity: .7; cursor: progress; }
+.recibido h3 { font-size: 2rem; font-weight: 900; }
+.recibido p { overflow-wrap: anywhere; }
+.recibido:focus { outline: none; }
+.legal { max-width: 68ch; margin: 0 auto; padding: 4rem 1.25rem; }
+.legal h1 { font-size: 2.75rem; }
+.legal h2 { font-size: 1.375rem; margin-top: 2rem; }
+.legal p { margin-top: .75rem; }
+.legal a { color: inherit; }
